@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyên Tố Silicon (Si) — Nền Tảng Kỷ Nguyên Bán Dẫn</title>
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --bg-card: #0e1626;
+      --si-blue: #38bdf8;
+      --si-cyan: #22d3ee;
+      --si-indigo: #818cf8;
+      --si-silver: #cbd5e1;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: rgba(56, 189, 248, 0.25);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.65;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 82% 78%, rgba(129, 140, 248, 0.12), transparent 45%);
+      background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 8%;
+      background: rgba(7, 11, 20, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 1px;
+      color: var(--si-blue);
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--si-blue), var(--si-indigo));
+      color: #070b14;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 900;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: color 0.25s;
+    }
+
+    nav a:hover {
+      color: var(--si-cyan);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    /* Hero & Periodic Tile */
+    .hero {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 36px;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 34px;
+      box-shadow: 0 0 36px rgba(56, 189, 248, 0.12);
+      margin-bottom: 40px;
+    }
+
+    .element-tile {
+      width: 210px;
+      height: 230px;
+      background: linear-gradient(145deg, #0c192c, #08101e);
+      border: 2px solid var(--si-blue);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.35), inset 0 0 18px rgba(56, 189, 248, 0.18);
+      position: relative;
+      transition: 0.35s ease;
+    }
+
+    .tile-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--si-cyan);
+    }
+
+    .tile-shells {
+      font-size: 0.78rem;
+      text-align: right;
+      line-height: 1.25;
+      color: var(--text-muted);
+    }
+
+    .tile-symbol {
+      font-size: 4.5rem;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1;
+      color: #fff;
+      text-shadow: 0 0 14px var(--si-blue), 0 0 30px rgba(56, 189, 248, 0.6);
+    }
+
+    .tile-bottom {
+      text-align: center;
+    }
+
+    .tile-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .tile-cat {
+      font-size: 0.78rem;
+      color: var(--si-cyan);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .hero-info h1 {
+      font-size: 2.35rem;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #fff, var(--si-blue), var(--si-indigo));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-info p {
+      color: var(--text-muted);
+      font-size: 1.03rem;
+      margin-bottom: 20px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .tag {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--si-cyan);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-sim {
+      background: linear-gradient(90deg, var(--si-blue), var(--si-indigo));
+      color: #050a14;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-sim:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.7);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--si-cyan);
+      border: 1px solid var(--si-cyan);
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(34, 211, 238, 0.12);
+    }
+
+    #sim-feedback {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 3px solid var(--si-cyan);
+      font-size: 0.92rem;
+      color: #e2e8f0;
+      display: none;
+    }
+
+    /* Section headings */
+    h2.section-title {
+      font-size: 1.5rem;
+      margin: 42px 0 20px;
+      padding-left: 14px;
+      border-left: 4px solid var(--si-blue);
+      color: #fff;
+    }
+
+    /* Grid 2 columns: Atom + Properties */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 26px;
+    }
+
+    .card h3 {
+      color: var(--si-cyan);
+      margin-bottom: 14px;
+      font-size: 1.15rem;
+    }
+
+    /* Atom SVG */
+    .atom-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    svg.atom-svg {
+      width: 280px;
+      height: 280px;
+      overflow: visible;
+    }
+
+    .orbit {
+      fill: none;
+      stroke: rgba(56, 189, 248, 0.28);
+      stroke-width: 1.4;
+      stroke-dasharray: 4 3;
+    }
+
+    .spin-1 { animation: rotateCW 7s linear infinite; transform-origin: 140px 140px; }
+    .spin-2 { animation: rotateCCW 12s linear infinite; transform-origin: 140px 140px; }
+    .spin-3 { animation: rotateCW 17s linear infinite; transform-origin: 140px 140px; }
+
+    @keyframes rotateCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes rotateCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    .atom-caption {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    /* Properties table */
+    table.prop-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    table.prop-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.94rem;
+    }
+
+    table.prop-table td:first-child {
+      color: var(--text-muted);
+      width: 46%;
+    }
+
+    table.prop-table td:last-child {
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    /* Chemical Reactions */
+    .rxn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .rxn-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(129, 140, 248, 0.28);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .rxn-eq {
+      font-family: 'Consolas', 'Courier New', monospace;
+      background: rgba(56, 189, 248, 0.09);
+      color: var(--si-cyan);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 10px 0;
+      display: inline-block;
+    }
+
+    .rxn-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Applications Grid */
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .app-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 22px;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .app-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--si-cyan);
+    }
+
+    .app-icon {
+      font-size: 1.75rem;
+      margin-bottom: 10px;
+    }
+
+    .app-card h4 {
+      color: #fff;
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    .app-card p {
+      color: var(--text-muted);
+      font-size: 0.91rem;
+    }
+
+    /* History banner */
+    .history-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(129, 140, 248, 0.1));
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 26px;
+      margin-top: 20px;
+    }
+
+    .history-box p {
+      color: #cbd5e1;
+      font-size: 0.96rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    @media (max-width: 780px) {
+      .hero {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
+      .tag-row, .btn-row {
+        justify-content: center;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <span class="brand-badge">Si</span>
+      <span>SILICON (Z = 14)</span>
+    </div>
+    <nav>
+      <a href="#cau-truc">Cấu trúc & Thông số</a>
+      <a href="#phan-ung">Tính chất hóa học</a>
+      <a href="#ung-dung">Ứng dụng công nghệ</a>
+      <a href="#lich-su">Lịch sử</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="element-tile" id="tile">
+        <div class="tile-top">
+          <span>14</span>
+          <div class="tile-shells">2<br>8<br>4</div>
+        </div>
+        <div class="tile-symbol">Si</div>
+        <div class="tile-bottom">
+          <div class="tile-name">Silicon</div>
+          <div class="tile-cat">Á kim (Nhóm IVA)</div>
+        </div>
+      </div>
+
+      <div class="hero-info">
+        <h1>Nguyên Tố Silicon (Silic)</h1>
+        <p>
+          Silicon là nguyên tố phổ biến thứ hai trong vỏ Trái Đất (khoảng 27,7% khối lượng, chỉ sau Oxy).
+          Với đặc tính bán dẫn ưu việt, Silicon tinh khiết trở thành nền tảng cốt lõi của vi mạch điện tử,
+          máy tính, trí tuệ nhân tạo và pin năng lượng mặt trời hiện đại.
+        </p>
+        <div class="tag-row">
+          <span class="tag">Chu kỳ 3 • Nhóm IVA (14)</span>
+          <span class="tag">Khối lượng nguyên tử: 28,085 u</span>
+          <span class="tag">Chất bán dẫn chuẩn</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn-sim" onclick="toggleConductivity()">⚡ Kích hoạt dòng điện bán dẫn</button>
+          <button class="btn-outline" onclick="showCrystalInfo()">💎 Mạng tinh thể kim cương</button>
+        </div>
+        <div id="sim-feedback"></div>
+      </div>
+    </section>
+
+    <!-- Structure & Data -->
+    <h2 class="section-title" id="cau-truc">Cấu Trúc Nguyên Tử & Thông Số Kỹ Thuật</h2>
+    <div class="grid-2">
+      <div class="card atom-box">
+        <h3>Mô hình lớp vỏ nguyên tử (2 - 8 - 4)</h3>
+        <svg class="atom-svg" viewBox="0 0 280 280">
+          <!-- Orbits -->
+          <circle class="orbit" cx="140" cy="140" r="44" />
+          <circle class="orbit" cx="140" cy="140" r="82" />
+          <circle class="orbit" cx="140" cy="140" r="120" />
+
+          <!-- Nucleus -->
+          <circle cx="140" cy="140" r="22" fill="#38bdf8" />
+          <text x="140" y="145" text-anchor="middle" fill="#050a14" font-weight="800" font-size="13">14p 14n</text>
+
+          <!-- Shell 1: 2 electrons -->
+          <g class="spin-1">
+            <circle cx="140" cy="96" r="5" fill="#22d3ee" />
+            <circle cx="140" cy="184" r="5" fill="#22d3ee" />
+          </g>
+
+          <!-- Shell 2: 8 electrons -->
+          <g class="spin-2">
+            <circle cx="140" cy="58" r="5" fill="#38bdf8" />
+            <circle cx="140" cy="222" r="5" fill="#38bdf8" />
+            <circle cx="58" cy="140" r="5" fill="#38bdf8" />
+            <circle cx="222" cy="140" r="5" fill="#38bdf8" />
+            <circle cx="82" cy="82" r="5" fill="#38bdf8" />
+            <circle cx="198" cy="198" r="5" fill="#38bdf8" />
+            <circle cx="198" cy="82" r="5" fill="#38bdf8" />
+            <circle cx="82" cy="198" r="5" fill="#38bdf8" />
+          </g>
+
+          <!-- Shell 3: 4 valence electrons -->
+          <g class="spin-3" id="valence-group">
+            <circle cx="140" cy="20" r="6.5" fill="#818cf8" stroke="#fff" stroke-width="1.5" />
+            <circle cx="140" cy="260" r="6.5" fill="#818cf8" stroke="#fff" stroke-width="1.5" />
+            <circle cx="20" cy="140" r="6.5" fill="#818cf8" stroke="#fff" stroke-width="1.5" />
+            <circle cx="260" cy="140" r="6.5" fill="#818cf8" stroke="#fff" stroke-width="1.5" />
+          </g>
+        </svg>
+        <p class="atom-caption">
+          Cấu hình electron: <strong>[Ne] 3s² 3p²</strong><br>
+          4 electron lớp ngoài cùng tạo 4 liên kết cộng hóa trị bền vững.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Đặc tính vật lý & hóa học tiêu biểu</h3>
+        <table class="prop-table">
+          <tr><td>Ký hiệu & Số hiệu</td><td>Si (Z = 14)</td></tr>
+          <tr><td>Trạng thái ở 20°C</td><td>Chất rắn tinh thể xám bạc ánh kim</td></tr>
+          <tr><td>Khối lượng riêng</td><td>2,329 g/cm³</td></tr>
+          <tr><td>Nhiệt độ nóng chảy</td><td>1.414 °C (1.687 K)</td></tr>
+          <tr><td>Nhiệt độ sôi</td><td>3.265 °C (3.538 K)</td></tr>
+          <tr><td>Độ âm điện (Pauling)</td><td>1,90</td></tr>
+          <tr><td>Số oxi hóa phổ biến</td><td>-4, +2, <strong>+4</strong></td></tr>
+          <tr><td>Độ rộng vùng cấm (Band gap)</td><td>1,12 eV (ở 300 K)</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Chemical Reactions -->
+    <h2 class="section-title" id="phan-ung">Tính Chất Hóa Học Tiêu Biểu</h2>
+    <div class="rxn-grid">
+      <div class="rxn-card">
+        <h4>1. Tính khử khi đun nóng với Oxy</h4>
+        <div class="rxn-eq">Si + O₂ → SiO₂ (t°)</div>
+        <p>Ở nhiệt độ cao, Silicon cháy trong khí Oxy tạo thành Silicon dioxide (thạch anh) rất bền nhiệt.</p>
+      </div>
+      <div class="rxn-card">
+        <h4>2. Tác dụng với dung dịch kiềm mạnh</h4>
+        <div class="rxn-eq">Si + 2NaOH + H₂O → Na₂SiO₃ + 2H₂↑</div>
+        <p>Silicon tan trong dung dịch kiềm đặc nóng, giải phóng khí Hydro và tạo muối natri silicat.</p>
+      </div>
+      <div class="rxn-card">
+        <h4>3. Tính oxi hóa với kim loại hoạt động</h4>
+        <div class="rxn-eq">2Mg + Si → Mg₂Si (t°)</div>
+        <p>Khi nung nóng cùng Magnesium, Silicon thể hiện tính oxi hóa, tạo thành hợp chất magie silixua.</p>
+      </div>
+    </div>
+
+    <!-- Applications -->
+    <h2 class="section-title" id="ung-dung">Ứng Dụng Trong Đời Sống & Công Nghệ</h2>
+    <div class="app-grid">
+      <div class="app-card">
+        <div class="app-icon">🖥️</div>
+        <h4>Chip bán dẫn & Vi mạch</h4>
+        <p>Tấm wafer Silicon siêu tinh khiết (độ sạch 99,9999999%) dùng để khắc hàng tỷ bóng bán dẫn cho CPU, GPU và bộ nhớ.</p>
+      </div>
+      <div class="app-card">
+        <div class="app-icon">☀️</div>
+        <h4>Pin năng lượng mặt trời</h4>
+        <p>Tế bào quang điện Silicon đơn tinh thể và đa tinh thể chuyển đổi trực tiếp ánh sáng mặt trời thành điện năng.</p>
+      </div>
+      <div class="app-card">
+        <div class="app-icon">🪟</div>
+        <h4>Thủy tinh, Gốm & Xi măng</h4>
+        <p>Hợp chất SiO₂ (cát thạch anh) và các khoáng vật silicat là nguyên liệu chính sản xuất kính xây dựng, sợi quang và bê tông.</p>
+      </div>
+      <div class="app-card">
+        <div class="app-icon">🧪</div>
+        <h4>Polyme Silicone</h4>
+        <p>Nhựa và cao su Silicone chịu nhiệt tốt, không thấm nước, dùng rộng rãi trong y tế, khuôn làm bánh và chất bịt kín.</p>
+      </div>
+    </div>
+
+    <!-- History -->
+    <h2 class="section-title" id="lich-su">Lịch Sử Khám Phá</h2>
+    <div class="history-box">
+      <p>
+        Tên gọi <strong>Silicon</strong> bắt nguồn từ tiếng Latinh <em>silex</em> hoặc <em>silicis</em> nghĩa là "đá lửa".
+        Năm <strong>1823</strong>, nhà hóa học người Thụy Điển <strong>Jöns Jacob Berzelius</strong> lần đầu tiên điều chế thành công
+        Silicon vô định hình tinh khiết bằng cách khử kali hexafluorosilicat (K₂SiF₆) với kim loại Kali nóng chảy.
+        Đến năm 1854, Henri Sainte-Claire Deville điều chế được dạng tinh thể Silicon.
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    Trang thông tin khoa học trực quan về Nguyên tố Hóa học Silicon (Si, Z = 14).
+  </footer>
+
+  <script>
+    let activeCurrent = false;
+    function toggleConductivity() {
+      const feedback = document.getElementById('sim-feedback');
+      const tile = document.getElementById('tile');
+      activeCurrent = !activeCurrent;
+      feedback.style.display = 'block';
+
+      if (activeCurrent) {
+        tile.style.boxShadow = '0 0 40px #22d3ee, inset 0 0 28px rgba(34, 211, 238, 0.45)';
+        tile.style.borderColor = '#fff';
+        feedback.innerHTML = '<strong>Trạng thái dẫn điện kích hoạt:</strong> Khi pha tạp (doping) với Photpho (loại N) hoặc Bo (loại P) và cấp điện áp ngưỡng (~0,7 V), các hạt tải điện di chuyển tự do qua mạng tinh thể Silicon!';
+      } else {
+        tile.style.boxShadow = '0 0 25px rgba(56, 189, 248, 0.35), inset 0 0 18px rgba(56, 189, 248, 0.18)';
+        tile.style.borderColor = '#38bdf8';
+        feedback.innerHTML = '<strong>Trạng thái bán dẫn cơ bản:</strong> Ở nhiệt độ phòng, Silicon tinh khiết có điện trở suất cao do 4 electron hóa trị liên kết chặt trong mạng tinh thể.';
+      }
+    }
+
+    function showCrystalInfo() {
+      const feedback = document.getElementById('sim-feedback');
+      feedback.style.display = 'block';
+      feedback.innerHTML = '<strong>Cấu trúc tinh thể:</strong> Silicon kết tinh theo mạng lập phương tâm diện kiểu kim cương, mỗi nguyên tử Si liên kết cộng hóa trị với 4 nguyên tử Si lân cận theo hình tứ diện đều.';
+    }
+  </script>
+</body>
+</html>
